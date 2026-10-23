@@ -1,7 +1,6 @@
 # NixOS 配置（nixos-config）
 
-niri + Home Manager 的 NixOS 配置，按「一个功能一个文件」组织。
-`configuration.nix` 是唯一的系统开关面板：**注释掉一行 import = 关闭一个功能 / 卸载一组软件**。
+niri + Home Manager 的 NixOS 个人配置。
 
 ## 结构
 
@@ -98,7 +97,7 @@ imports = [
 ];
 ```
 
-## 约定
+## 注意
 
 1. **模块必须自包含**：每个模块只设置自己关心的选项，不定义被别人引用的自定义 option。
    这样注释掉 import 不会让求值报 `option does not exist`。

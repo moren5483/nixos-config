@@ -14,8 +14,5 @@
 
     # niri 26.04 跑 X11 应用（QQ / Steam / Wine）需要
     xwayland-satellite
-
-    # 下载器（官方 AppImage 的 Nix 包装，Electron）
-    motrix
   ];
 }

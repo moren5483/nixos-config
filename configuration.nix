@@ -50,7 +50,6 @@
     ./modules/apps/dsh.nix
     ./modules/apps/nodejs.nix
     ./modules/apps/llamacpp.nix
-    ./modules/apps/antigravity.nix
     ./modules/apps/antigravity-app.nix
   ];
 

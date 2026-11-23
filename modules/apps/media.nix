@@ -1,10 +1,11 @@
-# 媒体：mpv 播放器 + Loupe 看图（可裁剪/旋转/翻转）
+# 媒体：mpv 播放器 + Loupe 看图（可裁剪/旋转/翻转）+ ffmpeg 转码工具
 { pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
     mpv
     loupe
+    ffmpeg # 转码/剪辑/抽帧；要全编解码器（体积大得多）换成 ffmpeg-full
   ];
 
   xdg.mime.defaultApplications = {

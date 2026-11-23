@@ -20,15 +20,19 @@
     ./modules/system/users.nix
     ./modules/system/env.nix
     ./modules/system/packages.nix
+    ./modules/system/nix-ld.nix
 
     # ===== 功能开关（注释 = 关闭）=====
     ./modules/features/audio.nix
     ./modules/features/printing.nix
     ./modules/features/fonts.nix
     ./modules/features/nvidia.nix
+    ./modules/features/ollama.nix
     ./modules/features/gaming.nix
     ./modules/features/virtualisation.nix
     ./modules/features/flatpak.nix
+    ./modules/features/docker.nix
+    ./modules/features/searx.nix
 
     # ===== 桌面（niri 必需）=====
     ./modules/desktop/niri.nix
@@ -40,9 +44,14 @@
     ./modules/apps/files.nix
     ./modules/apps/media.nix
     ./modules/apps/monitor.nix
+    ./modules/apps/screenshot.nix
     ./modules/apps/archive.nix
     ./modules/apps/proxy.nix
     ./modules/apps/dsh.nix
+    ./modules/apps/nodejs.nix
+    ./modules/apps/llamacpp.nix
+    ./modules/apps/antigravity.nix
+    ./modules/apps/antigravity-app.nix
   ];
 
   system.stateVersion = "26.05";

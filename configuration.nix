@@ -33,6 +33,7 @@
     ./modules/features/flatpak.nix
     ./modules/features/docker.nix
     ./modules/features/searx.nix
+    ./modules/features/cuda-dev.nix
 
     # ===== 桌面（niri 必需）=====
     ./modules/desktop/niri.nix
@@ -45,12 +46,14 @@
     ./modules/apps/media.nix
     ./modules/apps/monitor.nix
     ./modules/apps/screenshot.nix
+    ./modules/apps/editor.nix
     ./modules/apps/archive.nix
     ./modules/apps/proxy.nix
     ./modules/apps/dsh.nix
     ./modules/apps/nodejs.nix
+    ./modules/apps/opencode.nix
     ./modules/apps/llamacpp.nix
-    ./modules/apps/antigravity-app.nix
+    inputs.antigravity-nix.nixosModules.default
   ];
 
   system.stateVersion = "26.05";

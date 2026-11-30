@@ -17,6 +17,13 @@
 
     # 新增 DeepSeek Harness 的 Flake 输入
     deepseek-harness.url = "git+https://github.com/moraxyc/deepseek-harness.nix";
+
+    # Google Antigravity App（官方 Linux tarball + FHS + 汉化与猫娘观察窗 HUD 注入）
+    # 指向本地 Project 仓库，避免被上游远程构建覆盖
+    antigravity-nix = {
+      url = "path:/home/jin/Project/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, niri, noctalia, home-manager, ... }@inputs: {

@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "antigravity-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795848558,
+        "narHash": "sha256-ReK8aTtSwUKIFIrsdlc85KZUxdjj+Rlmhfz4MXHGzTE=",
+        "path": "/home/jin/Project/antigravity-nix",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/jin/Project/antigravity-nix",
+        "type": "path"
+      }
+    },
     "deepseek-harness": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -203,6 +220,7 @@
     },
     "root": {
       "inputs": {
+        "antigravity-nix": "antigravity-nix",
         "deepseek-harness": "deepseek-harness",
         "home-manager": "home-manager",
         "niri": "niri",

@@ -4,12 +4,12 @@
 { pkgs, ... }:
 
 let
-  # 当前 nixpkgs（26.05 稳定分支）里 opencode-desktop 还钉在 electron 41，
+  # 当前 nixpkgs（26.11 稳定分支）里 opencode-desktop 钉在 electron 44，
   # 而 nixpkgs 把低于"当前稳定线"的 electron 全标成 EOL/insecure，会直接拒绝求值。
   # 覆盖成 nixpkgs 的默认 electron（= 当前稳定版），它会跟着 EOL 线走。
   # 等 nixpkgs 自己升级后可以删掉这段，直接写 pkgs.opencode-desktop。
   opencode-desktop = pkgs.opencode-desktop.override {
-    electron_41 = pkgs.electron;
+    electron_44 = pkgs.electron;
   };
 in
 

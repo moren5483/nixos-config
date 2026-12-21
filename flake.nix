@@ -5,14 +5,14 @@
   # 原因：github: 走 api.github.com 解析 HEAD，未认证时 60 次/小时/IP，
   # 共享出口 IP 很容易 403；git+https 只走 git 协议，不碰 API。
   inputs = {
-    nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-26.05&shallow=1";
+    nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-26.11&shallow=1";
 
     niri.url = "git+https://github.com/sodiboo/niri-flake";
     niri.inputs.nixpkgs.follows = "nixpkgs";
 
     noctalia.url = "git+https://github.com/noctalia-dev/noctalia?ref=cachix";
 
-    home-manager.url = "git+https://github.com/nix-community/home-manager?ref=release-26.05";
+    home-manager.url = "git+https://github.com/nix-community/home-manager?ref=release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # 新增 DeepSeek Harness 的 Flake 输入

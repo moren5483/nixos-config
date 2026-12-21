@@ -24,6 +24,7 @@
 
     # ===== 功能开关（注释 = 关闭）=====
     ./modules/features/audio.nix
+    ./modules/features/bluetooth.nix
     ./modules/features/printing.nix
     ./modules/features/fonts.nix
     ./modules/features/nvidia.nix

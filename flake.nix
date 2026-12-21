@@ -7,9 +7,11 @@
   inputs = {
     nixpkgs.url = "git+https://mirrors.tuna.tsinghua.edu.cn/git/nixpkgs.git?ref=nixos-26.11&shallow=1";
 
-    niri.url = "git+https://github.com/sodiboo/niri-flake";
-    niri.inputs.nixpkgs.follows = "nixpkgs";
+    # niri 直接用 nixpkgs 自带的 programs.niri 模块 + pkgs.niri，
+    # 不再引入 sodiboo/niri-flake（它会额外拉 nixpkgs 25.11、两份 niri 源码等）。
 
+    # 不 follows nixpkgs：cachix 分支对应的二进制是用它自己锁定的 nixpkgs 构建的，
+    # follows 之后哈希变了就命中不了 noctalia.cachix.org，只能本地编译。
     noctalia.url = "git+https://github.com/noctalia-dev/noctalia?ref=cachix";
 
     home-manager.url = "git+https://github.com/nix-community/home-manager?ref=release-26.11";
@@ -26,13 +28,12 @@
     };
   };
 
-  outputs = { self, nixpkgs, niri, noctalia, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
-        niri.nixosModules.niri
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;

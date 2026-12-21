@@ -10,7 +10,7 @@ niri + Home Manager 的 NixOS 个人配置。
 ```
 nixos-config/
 ├── configuration.nix             # ★ 唯一系统开关面板（一行一个功能/应用组）
-├── flake.nix                     # 输入：nixpkgs / niri / noctalia / home-manager / dsh / antigravity-nix
+├── flake.nix                     # 输入：nixpkgs / noctalia / home-manager / dsh / antigravity-nix
 ├── flake.lock                    # 锁定所有输入版本（必须提交）
 ├── hardware-configuration.nix    # nixos-generate-config 生成，别手改
 ├── README.md                     # 本文件（结构说明）
@@ -21,7 +21,7 @@ nixos-config/
 │   │   ├── boot.nix              # systemd-boot、内核、zram
 │   │   ├── locale.nix            # 时区、zh_CN locale
 │   │   ├── network.nix           # NetworkManager + nm-applet
-│   │   ├── nix.nix               # 镜像源、cachix、trusted-users、allowUnfree
+│   │   ├── nix.nix               # 镜像源、cachix（dsh/noctalia）、trusted-users、allowUnfree
 │   │   ├── users.nix             # 用户 jin 与附加组
 │   │   ├── env.nix               # 会话变量（输入法、NIXOS_OZONE_WL）
 │   │   ├── packages.nix          # ⚠ 基础工具：vim/git/wget/fastfetch/kitty/xwayland-satellite
@@ -38,11 +38,11 @@ nixos-config/
 │   │   ├── virtualisation.nix    # libvirtd + virt-manager + QEMU/KVM
 │   │   ├── flatpak.nix           # flatpak 服务 + 交大镜像 + QQ/微信
 │   │   ├── docker.nix            # docker + 每周自动 prune
-│   │   ├── searx.nix             # SearXNG（127.0.0.1:8888）
+│   │   ├── searx.nix             # SearXNG（127.0.0.1:8888，密钥运行时生成）
 │   │   └── cuda-dev.nix          # gcc/cmake/ninja + CUDA_HOME（编译 PyTorch 扩展）
 │   │
 │   ├── desktop/                  # 桌面会话（niri 是基础，别注释）
-│   │   ├── niri.nix              # niri + ly + portal + gvfs/udisks2 + terminal-exec
+│   │   ├── niri.nix              # niri（nixpkgs 模块）+ polkit 代理 + ly + portal + gvfs/udisks2 + terminal-exec
 │   │   ├── fcitx5.nix            # 输入法
 │   │   └── qt.nix                # qt6ct 主题跟随壁纸
 │   │
@@ -142,7 +142,7 @@ nix eval .#nixosConfigurations.nixos.config.system.build.toplevel.drvPath
 
 # 更新单个输入（推荐；不要动不动全量 update）
 nix flake update nixpkgs
-nix flake update niri home-manager noctalia deepseek-harness antigravity-nix
+nix flake update home-manager noctalia deepseek-harness antigravity-nix
 
 # 回滚到上一个能用的系统代
 sudo nixos-rebuild switch --rollback

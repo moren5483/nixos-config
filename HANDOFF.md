@@ -60,8 +60,7 @@ home/         用户层（Home Manager）：home.nix 同样是一行一个开关
 | 输入 | 来源 | follows | 说明 |
 |---|---|---|---|
 | `nixpkgs` | 清华镜像 `nixos-26.05`（`?ref=...&shallow=1`） | — | 系统唯一 nixpkgs |
-| `niri` | `git+https://github.com/sodiboo/niri-flake` | nixpkgs | niri 模块 |
-| `noctalia` | `git+https://github.com/noctalia-dev/noctalia?ref=cachix` | 否 | shell/面板 |
+| `noctalia` | `git+https://github.com/noctalia-dev/noctalia?ref=cachix` | 否（为命中 noctalia.cachix.org） | shell/面板 |
 | `home-manager` | `release-26.05` | nixpkgs | 用户层 |
 | `deepseek-harness` | `moraxyc/deepseek-harness.nix` | 否 | `programs.dsh.desktop` |
 | `antigravity-nix` | **`path:/home/jin/Project/antigravity-nix`** | nixpkgs | 本地路径输入！换机器/移动目录必须改这里 |
@@ -87,9 +86,9 @@ home/         用户层（Home Manager）：home.nix 同样是一行一个开关
 | `features/virtualisation.nix` | libvirtd + virt-manager | 含 virtiofsd 与翻译补丁 |
 | `features/flatpak.nix` | flatpak + 交大镜像 + QQ/微信 timer | 用 timer 异步装，避免 activation 卡住 |
 | `features/docker.nix` | docker + 每周 prune | 与 Clash TUN 路由冲突（见 §6） |
-| `features/searx.nix` | SearXNG :8888 | `secret_key` 在 store 里（可接受，本地会话密钥） |
+| `features/searx.nix` | SearXNG :8888 | `secret_key` 由 searx-secret 服务生成到 /var/lib/searx-secret/env |
 | `features/cuda-dev.nix` | gcc/cmake/ninja + CUDA_HOME | 供 pip 编译 CUDA 扩展 |
-| `desktop/niri.nix` | niri + ly + portal + gvfs/udisks2 | niri 必需 |
+| `desktop/niri.nix` | niri（nixpkgs 模块，已去掉 niri-flake）+ polkit-kde-agent + ly + portal + gvfs/udisks2 | niri 必需 |
 | `desktop/fcitx5.nix` | 输入法 | — |
 | `desktop/qt.nix` | qt6ct 跟随壁纸配色 | — |
 | `apps/browser.nix` | microsoft-edge + **默认浏览器** | 见 §6.9 |
@@ -119,7 +118,7 @@ home/         用户层（Home Manager）：home.nix 同样是一行一个开关
 nix flake update nixpkgs                       # 大头，先单独来
 sudo nixos-rebuild switch --flake .#nixos
 # 其他输入逐个：
-nix flake update niri home-manager noctalia deepseek-harness antigravity-nix
+nix flake update home-manager noctalia deepseek-harness antigravity-nix
 ```
 GitHub 拉不动时（超时）：`export https_proxy=http://127.0.0.1:7897 http_proxy=... all_proxy=...`（Clash Verge mixed-port 7897）。
 
@@ -157,7 +156,7 @@ nix eval .#nixosConfigurations.nixos.config.system.build.toplevel.drvPath
 
 - 仓库公开：**任何 API key、密码、token 都不能写进 `.nix`**。
 - opencode 的用户配置在 `~/.config/opencode/opencode.jsonc`（仓库外），推荐用 `opencode auth login` 或 `{env:VAR}` 占位。
-- SearXNG 的 `secret_key` 在 `features/searx.nix`，只是本地会话签名用，可接受；如需隐藏改用 `environmentFile` + `$SEARX_SECRET`。
+- SearXNG 的 `secret_key` 不在仓库里：`searx-secret` 服务首次启动时随机生成 `/var/lib/searx-secret/env`（root 0600），经 `environmentFile` + envsubst 注入。
 - 历史上曾把第三方端点（yundu.lol）的 key 写进 opencode 配置并出现在对话里，**该 key 应视为已泄露**，若仍在用请吊销。
 
 ## 8. 改完的自检清单
@@ -222,7 +221,7 @@ docker system prune -f          # autoPrune 每周也会跑，手动只是兜底
 
 ```bash
 # 其他 flake 输入逐个更新（别一次全上）
-nix flake update niri home-manager noctalia deepseek-harness antigravity-nix
+nix flake update home-manager noctalia deepseek-harness antigravity-nix
 nix eval .#nixosConfigurations.nixos.config.system.build.toplevel.drvPath
 sudo nixos-rebuild switch --flake .#nixos
 

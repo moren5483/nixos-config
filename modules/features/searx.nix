@@ -1,9 +1,35 @@
 # SearXNG：本地元搜索引擎，只监听 127.0.0.1:8888
-{ ... }:
+{ pkgs, ... }:
+
+let
+  secretDir = "/var/lib/searx-secret";
+in
 
 {
+  # 幂等生成密钥：文件已存在就什么都不做；换机器/重装时自动生成新的
+  # （只会让旧会话失效，对单人本机实例无影响）
+  systemd.services.searx-secret = {
+    description = "Generate SearXNG secret key";
+    before = [ "searx-init.service" ];
+    requiredBy = [ "searx-init.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      StateDirectory = "searx-secret";
+      StateDirectoryMode = "0700";
+      UMask = "0077";
+    };
+    script = ''
+      f=${secretDir}/env
+      if [ ! -s "$f" ]; then
+        echo "SEARX_SECRET_KEY=$(${pkgs.openssl}/bin/openssl rand -hex 32)" > "$f"
+      fi
+    '';
+  };
+
   services.searx = {
     enable = true;
+    environmentFile = "${secretDir}/env";
 
     settings = {
       use_default_settings = true;
@@ -14,9 +40,10 @@
         bind_address = "127.0.0.1";
         port = 8888;
 
-        # 会话 / CSRF 签名用。settings 会被渲染进 nix store（全局可读），
-        # 只是本机单人实例，泄露也无实际危害；介意的话改用 environmentFile + $SEARX_SECRET
-        secret_key = "bd407e9a417f55f7b1983a869080673f3dac0ba4ec5a2b68751d709eb704ad0d";
+        # 会话 / CSRF 签名用。不写进仓库/nix store：由下面的 searx-secret 服务
+        # 首次启动时随机生成到 /var/lib/searx-secret/env（root 0600），
+        # searx-init 渲染 settings.yml 时用 envsubst 替换进去。
+        secret_key = "$SEARX_SECRET_KEY";
 
         # 单人本机使用不需要限流（开了还得额外起 redis）
         limiter = false;

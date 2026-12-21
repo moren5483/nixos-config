@@ -51,7 +51,7 @@ input {
 
 // ===== 自动启动 =====
 // 原版这里还有这些 Arch 专属项，NixOS 上都由系统负责，已删除：
-//   /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  → niri-flake 的 systemd 服务
+//   /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1  → modules/desktop/niri.nix 里的 polkit-kde-agent 用户服务
 //   dbus-update-activation-environment / xdg-desktop-portal-gnome → NixOS session
 //   systemctl --user set-environment XDG_SESSION_CLASS=user     → 不需要
 //   xhost +si:localuser:root                                    → 不需要

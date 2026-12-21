@@ -38,7 +38,7 @@ configuration.nix        # ★ 唯一系统开关面板（imports 列表）
 flake.nix / flake.lock   # 输入固定
 hardware-configuration.nix  # 生成的，别手改
 modules/
-  system/     基础层：boot/locale/network/nix/users/env/packages/nix-ld   ← 一般不动
+  system/     基础层：boot/locale/network/nix/users/env/packages/nix-ld/pin-sources   ← 一般不动
   features/   功能开关：audio/bluetooth/printing/fonts/nvidia/ollama/
               gaming/virtualisation/flatpak/docker/searx/cuda-dev        ← 注释=关闭
   desktop/    桌面：niri/fcitx5/qt                                       ← niri 必需
@@ -151,6 +151,8 @@ nix eval .#nixosConfigurations.nixos.config.system.build.toplevel.drvPath
 10. **kitty / fish**：`programs.kitty` 与手写 `xdg.configFile."kitty/kitty.conf"` 不能混用；fish 用 `programs.fish` 管理，别手改 `~/.config/fish`。
 11. **全局 Wayland 变量**：`env.nix` 里设了 `NIXOS_OZONE_WL=1`，Edge/Electron/Antigravity 依赖它走 Wayland。
 12. **NixOS 没有 `/usr/bin`**：绑定里写绝对路径要写 `/run/current-system/sw/bin/...` 或依赖 PATH。
+13. **厂商直链源文件会消失**：Edge（packages.microsoft.com）、Steam 引导包、NVIDIA `.run` 都是 unfree，cache.nixos.org 不缓存，只能从厂商下载；厂商删旧版后同一个 lock 无法重建。对策：启用 `system/pin-sources.nix`（GC 保护 + 清单 `/etc/pinned-sources`），再跑 `scripts/backup-sources.sh <移动硬盘路径>` 导出离线缓存；新机器 rebuild 时加 `--option extra-substituters file:///…`。
+14. **CUDA 包别本地编译**：`cache.nixos-cuda.org` 已配置，ollama-cuda / CUDA 版 llama-cpp / cudaPackages 都能命中；nix-community.cachix 命中率低，没加。
 
 ## 7. 密钥与隐私
 

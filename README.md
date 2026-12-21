@@ -13,6 +13,7 @@ nixos-config/
 ├── flake.nix                     # 输入：nixpkgs / noctalia / home-manager / dsh / antigravity-nix
 ├── flake.lock                    # 锁定所有输入版本（必须提交）
 ├── hardware-configuration.nix    # nixos-generate-config 生成，别手改
+├── scripts/backup-sources.sh     # 把钉住的厂商源文件导出为离线缓存（移动硬盘/NAS）
 ├── README.md                     # 本文件（结构说明）
 ├── HANDOFF.md                    # 交接文档（维护手册 + 已知坑）
 │
@@ -21,11 +22,12 @@ nixos-config/
 │   │   ├── boot.nix              # systemd-boot、内核、zram
 │   │   ├── locale.nix            # 时区、zh_CN locale
 │   │   ├── network.nix           # NetworkManager + nm-applet
-│   │   ├── nix.nix               # 镜像源、cachix（dsh/noctalia）、trusted-users、allowUnfree
+│   │   ├── nix.nix               # 镜像源、cachix（dsh/noctalia/CUDA）、trusted-users、allowUnfree
 │   │   ├── users.nix             # 用户 jin 与附加组
 │   │   ├── env.nix               # 会话变量（输入法、NIXOS_OZONE_WL）
 │   │   ├── packages.nix          # ⚠ 基础工具：vim/git/wget/fastfetch/kitty/xwayland-satellite
-│   │   └── nix-ld.nix            # 预编译 ELF 支持（pip 的 manylinux 二进制）
+│   │   ├── nix-ld.nix            # 预编译 ELF 支持（pip 的 manylinux 二进制）
+│   │   └── pin-sources.nix       # 钉住 Edge/NVIDIA/Steam 等厂商源文件（默认未启用，见文件注释）
 │   │
 │   ├── features/                 # ★ 功能开关：注释掉整行 = 整个功能关闭
 │   │   ├── audio.nix             # PipeWire + rtkit（关掉就没声音）

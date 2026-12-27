@@ -9,6 +9,14 @@
     # 重启 docker 服务（比如升级）时不杀掉正在跑的容器
     daemon.settings.live-restore = true;
 
+    # Docker Hub 国内镜像（按顺序尝试，都失败才回源 registry-1.docker.io）。
+    # 国内公共镜像站经常关停，拉不动时先换这里；只对 Docker Hub 生效，
+    # ghcr.io / quay.io 等不受影响。
+    daemon.settings.registry-mirrors = [
+      "https://docker.1ms.run"
+      "https://docker.m.daocloud.io"
+    ];
+
     # 每周清一次悬空镜像 / 已停止容器（不碰具名数据卷）
     autoPrune = {
       enable = true;

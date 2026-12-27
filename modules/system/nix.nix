@@ -6,6 +6,8 @@
 
   # 国内镜像优先，避免 cache.nixos.org 拉取慢
   # （NixOS 会自动在末尾追加 cache.nixos.org 兜底）
+  # 实际查询顺序按各源 nix-cache-info 里的 Priority：国内镜像 = 40，
+  # cachix = 41，所以 nixpkgs 里的包总是先走国内镜像，cachix 只兜第三方包。
   nix.settings.substituters = [
     "https://deepseek-harness-nix.cachix.org"
     # noctalia 的 cachix 分支对应的预编译包，没有它就要本地编译整个 shell

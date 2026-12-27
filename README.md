@@ -27,6 +27,7 @@ nixos-config/
 │   │   ├── env.nix               # 会话变量（输入法、NIXOS_OZONE_WL）
 │   │   ├── packages.nix          # ⚠ 基础工具：vim/git/wget/fastfetch/kitty/xwayland-satellite
 │   │   ├── nix-ld.nix            # 预编译 ELF 支持（pip 的 manylinux 二进制）
+│   │   ├── mirrors.nix           # pip / uv / npm / pnpm / corepack 国内镜像
 │   │   └── pin-sources.nix       # 钉住 Edge/NVIDIA/Steam 等厂商源文件（默认未启用，见文件注释）
 │   │
 │   ├── features/                 # ★ 功能开关：注释掉整行 = 整个功能关闭
@@ -39,7 +40,7 @@ nixos-config/
 │   │   ├── gaming.nix            # Steam + proton-ge + protonplus + 32 位图形栈
 │   │   ├── virtualisation.nix    # libvirtd + virt-manager + QEMU/KVM
 │   │   ├── flatpak.nix           # flatpak 服务 + 交大镜像 + QQ/微信
-│   │   ├── docker.nix            # docker + 每周自动 prune
+│   │   ├── docker.nix            # docker + 国内 Hub 镜像 + 每周自动 prune
 │   │   ├── searx.nix             # SearXNG（127.0.0.1:8888，密钥运行时生成）
 │   │   └── cuda-dev.nix          # gcc/cmake/ninja + CUDA_HOME（编译 PyTorch 扩展）
 │   │

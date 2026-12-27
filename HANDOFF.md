@@ -38,7 +38,7 @@ configuration.nix        # ★ 唯一系统开关面板（imports 列表）
 flake.nix / flake.lock   # 输入固定
 hardware-configuration.nix  # 生成的，别手改
 modules/
-  system/     基础层：boot/locale/network/nix/users/env/packages/nix-ld/pin-sources   ← 一般不动
+  system/     基础层：boot/locale/network/nix/users/env/packages/nix-ld/mirrors/pin-sources   ← 一般不动
   features/   功能开关：audio/bluetooth/printing/fonts/nvidia/ollama/
               gaming/virtualisation/flatpak/docker/searx/cuda-dev        ← 注释=关闭
   desktop/    桌面：niri/fcitx5/qt                                       ← niri 必需
@@ -85,7 +85,7 @@ home/         用户层（Home Manager）：home.nix 同样是一行一个开关
 | `features/gaming.nix` | Steam + proton-ge + protonplus | 32 位图形栈 |
 | `features/virtualisation.nix` | libvirtd + virt-manager | 含 virtiofsd 与翻译补丁 |
 | `features/flatpak.nix` | flatpak + 交大镜像 + QQ/微信 timer | 用 timer 异步装，避免 activation 卡住 |
-| `features/docker.nix` | docker + 每周 prune | 与 Clash TUN 路由冲突（见 §6） |
+| `features/docker.nix` | docker + 国内 Hub 镜像 + 每周 prune | 与 Clash TUN 路由冲突（见 §6） |
 | `features/searx.nix` | SearXNG :8888 | `secret_key` 由 searx-secret 服务生成到 /var/lib/searx-secret/env |
 | `features/cuda-dev.nix` | gcc/cmake/ninja + CUDA_HOME | 供 pip 编译 CUDA 扩展 |
 | `desktop/niri.nix` | niri（nixpkgs 模块，已去掉 niri-flake）+ polkit-kde-agent + ly + portal + gvfs/udisks2 | niri 必需 |

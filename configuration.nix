@@ -21,6 +21,7 @@
     ./modules/system/env.nix
     ./modules/system/packages.nix
     ./modules/system/nix-ld.nix
+    ./modules/system/mirrors.nix
     # 钉住 Edge/NVIDIA/Steam 等厂商源文件（防上游删旧版）。开启后首次 rebuild 要能连上
     # packages.microsoft.com 和 repo.steampowered.com 下载原始文件；之后跑 scripts/backup-sources.sh
     # ./modules/system/pin-sources.nix
